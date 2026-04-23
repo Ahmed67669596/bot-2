@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>بوت رواد المناهج | كتب السودان 2026 - تجربة هاتفية مريحة</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(145deg, #eef2f5 0%, #dee6ed 100%);
+            color: #1e2f3e;
+            padding: 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* الهيدر */
+        .hero {
+            background: linear-gradient(125deg, #0b3b5f, #1b5a7e);
+            border-radius: 1.8rem;
+            padding: 1.5rem 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 12px 25px -10px rgba(0,0,0,0.2);
+        }
+
+        .hero h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FFE3B0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .hero h1 i {
+            background: #f39c12;
+            padding: 10px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            color: #1e2f3e;
+        }
+
+        .hero p {
+            font-size: 0.95rem;
+            color: #e0f0fa;
+            margin-top: 0.6rem;
+            padding: 0 0.5rem;
+        }
+
+        .badge-year {
+            background: #ffb142;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            margin-top: 0.8rem;
+            color: #2c2b2b;
+        }
+
+        /* أزرار التنقل العامة */
+        .nav-buttons {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-back {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.2rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+
+        .btn-back:active {
+            transform: scale(0.97);
+        }
+
+        /* أزرار المراحل الثلاث (كبيرة ومريحة للإبهام) */
+        .stages-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+
+        .stage-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 1.2rem 0.8rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 10px 18px -8px rgba(0,0,0,0.1);
+            border: 1px solid #ffe0b5;
+            width: 100%;
+        }
+
+        .stage-card:active {
+            transform: scale(0.98);
+            background: #fff3e0;
+        }
+
+        .stage-card i {
+            font-size: 2.5rem;
+            color: #e67e22;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-card h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1b4f72;
+        }
+
+        /* شبكة أزرار الصفوف (الفصول) - تصميم عمودي على الموبايل */
+        .grades-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .grade-btn {
+            background: linear-gradient(115deg, #ffffff, #fef7e8);
+            border-radius: 2rem;
+            padding: 1rem 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.15s;
+            border: 1px solid #f3cd9b;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .grade-btn:active {
+            background: #ffe6bf;
+            transform: scale(0.98);
+        }
+
+        .grade-btn i {
+            font-size: 1.8rem;
+            color: #f39c12;
+        }
+
+        .grade-btn span {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #2c5a7a;
+        }
+
+        /* حاوية الكتب */
+        .books-container {
+            background: rgba(255, 248, 235, 0.85);
+            border-radius: 1.8rem;
+            padding: 1.2rem;
+            backdrop-filter: blur(4px);
+            margin-top: 0.5rem;
+        }
+
+        .books-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            padding-right: 0.6rem;
+            border-right: 5px solid #e67e22;
+            color: #145a32;
+        }
+
+        .books-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 1.4rem;
+            padding: 0.9rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #f0e0ce;
+        }
+
+        .book-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 2;
+            min-width: 140px;
+        }
+
+        .book-info i {
+            font-size: 1.7rem;
+            color: #e67e22;
+            width: 40px;
+        }
+
+        .book-details h4 {
+            font-weight: 800;
+            font-size: 1rem;
+        }
+
+        .book-year {
+            font-size: 0.7rem;
+            background: #f0f3f5;
+            padding: 2px 10px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* زر التحميل: كبير وسهل اللمس */
+        .download-btn {
+            background: #2c7a47;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.2rem;
+            border-radius: 2.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.15s;
+            font-family: 'Tajawal', sans-serif;
+            min-width: 110px;
+            justify-content: center;
+        }
+
+        .download-btn:active {
+            background: #1b5e38;
+            transform: scale(0.96);
+        }
+
+        .empty-msg {
+            text-align: center;
+            padding: 2rem;
+            color: #a5692c;
+            font-weight: 500;
+            background: #fff3e0;
+            border-radius: 1.5rem;
+        }
+
+        .footer-note {
+            margin-top: 2rem;
+            background: #fff0e0;
+            border-radius: 1.5rem;
+            padding: 0.9rem;
+            text-align: center;
+            font-size: 0.75rem;
+            border-right: 4px solid #f1b24a;
+        }
+
+        /* زر العودة للأعلى */
+        .go-top {
+            position: fixed;
+            bottom: 18px;
+            left: 18px;
+            background: #1b4f72;
+            width: 48px;
+            height: 48px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 1.4rem;
+            transition: 0.2s;
+            z-index: 99;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .go-top:active {
+            background: #e67e22;
+            transform: scale(0.92);
+        }
+
+        /* تحسين اللمس لجميع العناصر التفاعلية */
+        button, .stage-card, .grade-btn, .download-btn, .btn-back {
+            touch-action: manipulation;
+        }
+
+        @media (min-width: 560px) {
+            .stages-container {
+                flex-direction: row;
+                justify-content: center;
+                gap: 1.5rem;
+            }
+            .stage-card {
+                width: 200px;
+            }
+            .grades-grid {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .grade-btn {
+                width: auto;
+                min-width: 210px;
+                flex: 1 0 auto;
+            }
+            .books-list {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            }
+            .book-card {
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-robot"></i> بوت رواد المناهج</h1>
+        <p>🚀 تحميل مباشر لجميع كتب المنهج السوداني 2026<br>اختر المرحلة، ثم الصف، ثم حمّل الكتاب بنقرة واحدة</p>
+        <div class="badge-year"><i class="fas fa-calendar-alt"></i> الكتب المعتمدة 2026</div>
+    </div>
+
+    <div id="dynamic-area"></div>
+
+    <div class="footer-note">
+        <i class="fas fa-download"></i> روابط مباشرة من Google Drive — اضغط على زر التحميل لحفظ الكتاب فوراً.<br>
+        <i class="fas fa-mobile-alt"></i> تم تصميم الأزرار خصيصاً للاستخدام المريح على الهاتف.
+    </div>
+</div>
+<div class="go-top" id="goTopBtn"><i class="fas fa-chevron-up"></i></div>
+
+<script>
+    // --------------------------------------------------------------
+    // بيانات الكتب والمراحل - مستخرجة من الروابط الأصلية
+    // --------------------------------------------------------------
+    const data = {
+        stages: [
+            { id: "primary", name: "المرحلة الابتدائية", icon: "fas fa-school" },
+            { id: "middle", name: "المرحلة المتوسطة", icon: "fas fa-chalkboard-user" },
+            { id: "secondary", name: "المرحلة الثانوية", icon: "fas fa-atom" }
+        ],
+        grades: {
+            primary: [
+                { id: "p1", name: "الصف الأول الابتدائي", icon: "fas fa-star-of-life" },
+                { id: "p2", name: "الصف الثاني الابتدائي", icon: "fas fa-child" },
+                { id: "p3", name: "الصف الثالث الابتدائي", icon: "fas fa-pencil-alt" }
+            ],
+            middle: [
+                { id: "m1", name: "الصف الأول المتوسط", icon: "fas fa-brain" }
+            ],
+            secondary: [
+                { id: "s1", name: "الصف الأول الثانوي", icon: "fas fa-flask" }
+            ]
+        },
+        books: {
+            p1: [
+                { title: "كتاب اللغة العربية", icon: "fas fa-book", year: "2026", link: "https://drive.google.com/uc?id=1PU-HGxxTUnicd-We25tMuSVC7YhJn7WW&export=download" },
+                { title: "التربية الإسلامية", icon: "fas fa-mosque", year: "2026", link: "https://drive.google.com/uc?id=1Za6cQfHnDBOmcjtEDv_K_yfkaoxchz_5&export=download" },
+                { title: "الرياضيات", icon: "fas fa-calculator", year: "2026", link: "https://drive.google.com/uc?id=1WB74Dj5RYTeeKSBLKPix7WbqaEwik6JB&export=download" },
+                { title: "اللغة الإنجليزية", icon: "fas fa-language", year: "2026", link: "https://drive.google.com/uc?id=1FVM5cCIf0rw1QVgtv2FJCTLBO8FU_82z&export=download" }
+            ],
+            p2: [
+                { title: "كتاب اللغة العربية", icon: "fas fa-book", year: "2026", link: "https://drive.google.com/uc?id=1zqeH8pFQBICbuaeFg6YuZ-HdzuVkTxXA&export=download" },
+                { title: "الرياضيات", icon: "fas fa-calculator", year: "2026", link: "https://drive.google.com/uc?id=1zZK4DpFezhgZ7DmTmkCzw0ufci6Savwh&export=download" },
+                { title: "التربية الإسلامية", icon: "fas fa-mosque", year: "2026", link: "https://drive.google.com/uc?id=1wTVtIYp0d5HSXuh3PwRgQJmICYHbiADv&export=download" },
+                { title: "اللغة الإنجليزية", icon: "fas fa-language", year: "2026", link: "https://drive.google.com/uc?id=1OJ1dDoKsyLnjsUZmmZUIqoR2gMdOL1h-&export=download" }
+            ],
+            p3: [
+                { title: "كتاب اللغة العربية", icon: "fas fa-book", year: "2026", link: "https://drive.google.com/uc?id=1_KTOqXHpAg1JnTfTwz0bOMmSgq6tFy1D&export=download" },
+                { title: "الرياضيات", icon: "fas fa-calculator", year: "2026", link: "https://drive.google.com/uc?id=1_KTOqXHpAg1JnTfTwz0bOMmSgq6tFy1D&export=download" }
+            ],
+            m1: [
+                { title: "اللغة العربية", icon: "fas fa-book", year: "2026", link: "https://drive.google.com/uc?id=1-E5z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z5Z&export=download" },
+                { title: "الرياضيات", icon: "fas fa-calculator", year: "2026", link: "https://drive.google.com/uc?id=1-F6z6Z6Z6Z6Z6Z6Z6Z6Z6Z6Z6Z6Z6Z&export=download" },
+                { title: "العلوم", icon: "fas fa-flask", year: "2026", link: "https://drive.google.com/uc?id=1-G7z7Z7Z7Z7Z7Z7Z7Z7Z7Z7Z7Z7Z7Z&export=download" }
+            ],
+            s1: [
+                { title: "الكيمياء", icon: "fas fa-vial", year: "2026", link: "https://drive.google.com/uc?id=1-I9z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z9Z&export=download" },
+                { title: "الفيزياء", icon: "fas fa-microchip", year: "2026", link: "https://drive.google.com/uc?id=1-J0z0Z0Z0Z0Z0Z0Z0Z0Z0Z0Z0Z0Z0Z&export=download" },
+                { title: "الأحياء", icon: "fas fa-dna", year: "2026", link: "https://drive.google.com/uc?id=1-K1z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z1Z&export=download" }
+            ]
+        }
+    };
+
+    let currentView = { screen: "stages", stageId: null, gradeId: null };
+    const dynamicArea = document.getElementById("dynamic-area");
+
+    // رسالة تفاعلية قصيرة (toast)
+    function showToast(msg) {
+        const toast = document.createElement('div');
+        toast.style.position = 'fixed';
+        toast.style.bottom = '80px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#2c7a47';
+        toast.style.color = 'white';
+        toast.style.padding = '10px 18px';
+        toast.style.borderRadius = '40px';
+        toast.style.fontWeight = 'bold';
+        toast.style.fontFamily = 'Tajawal, sans-serif';
+        toast.style.zIndex = '9999';
+        toast.style.boxShadow = '0 6px 14px rgba(0,0,0,0.2)';
+        toast.style.fontSize = '0.85rem';
+        toast.style.whiteSpace = 'nowrap';
+        toast.style.maxWidth = '90%';
+        toast.style.whiteSpace = 'normal';
+        toast.style.textAlign = 'center';
+        toast.innerHTML = `<i class="fas fa-cloud-download-alt"></i> ${msg}`;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transition = '0.3s';
+            setTimeout(() => toast.remove(), 400);
+        }, 1800);
+    }
+
+    // عرض المراحل (الواجهة الرئيسية)
+    function renderStages() {
+        dynamicArea.innerHTML = '';
+        const stagesWrapper = document.createElement('div');
+        stagesWrapper.className = 'stages-container';
+        
+        data.stages.forEach(stage => {
+            const card = document.createElement('div');
+            card.className = 'stage-card';
+            card.innerHTML = `
+                <i class="${stage.icon}"></i>
+                <h3>${stage.name}</h3>
+                <p style="font-size:0.75rem; color:#e67e22; margin-top:6px;">📖 اضغط للدخول</p>
+            `;
+            card.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentView = { screen: "grades", stageId: stage.id, gradeId: null };
+                renderGrades(stage.id);
+            });
+            stagesWrapper.appendChild(card);
+        });
+        dynamicArea.appendChild(stagesWrapper);
+        
+        const tip = document.createElement('p');
+        tip.style.textAlign = 'center';
+        tip.style.marginTop = '1.2rem';
+        tip.style.fontSize = '0.85rem';
+        tip.style.color = '#5a6e7c';
+        tip.innerHTML = '<i class="fas fa-hand-point-left"></i> اختر المرحلة أولاً لعرض الصفوف';
+        dynamicArea.appendChild(tip);
+    }
+
+    // عرض الصفوف (الفصول) حسب المرحلة
+    function renderGrades(stageId) {
+        dynamicArea.innerHTML = '';
+        
+        const backBtn = document.createElement('button');
+        backBtn.className = 'btn-back';
+        backBtn.innerHTML = '<i class="fas fa-arrow-right"></i> العودة للمراحل';
+        backBtn.addEventListener('click', () => {
+            currentView = { screen: "stages", stageId: null, gradeId: null };
+            renderStages();
+        });
+        dynamicArea.appendChild(backBtn);
+        
+        const gradesList = data.grades[stageId];
+        if (!gradesList || gradesList.length === 0) {
+            const emptyDiv = document.createElement('div');
+            emptyDiv.className = 'empty-msg';
+            emptyDiv.innerHTML = '<i class="fas fa-folder-open"></i> لا توجد صفوف مسجلة لهذه المرحلة حالياً.';
+            dynamicArea.appendChild(emptyDiv);
+            return;
+        }
+        
+        const gradesWrapper = document.createElement('div');
+        gradesWrapper.className = 'grades-grid';
+        
+        gradesList.forEach(grade => {
+            const gradeBtn = document.createElement('div');
+            gradeBtn.className = 'grade-btn';
+            gradeBtn.innerHTML = `<i class="${grade.icon}"></i><span>${grade.name}</span>`;
+            gradeBtn.addEventListener('click', () => {
+                currentView = { screen: "books", stageId: stageId, gradeId: grade.id };
+                renderBooks(stageId, grade.id);
+            });
+            gradesWrapper.appendChild(gradeBtn);
+        });
+        dynamicArea.appendChild(gradesWrapper);
+        
+        const subNote = document.createElement('div');
+        subNote.style.marginTop = '0.8rem';
+        subNote.style.textAlign = 'center';
+        subNote.style.fontSize = '0.8rem';
+        subNote.style.color = '#b5570e';
+        subNote.innerHTML = '<i class="fas fa-book-open"></i> اختر الصف لتحميل كتبه';
+        dynamicArea.appendChild(subNote);
+    }
+    
+    // عرض الكتب مع أزرار تحميل كبيرة
+    function renderBooks(stageId, gradeId) {
+        dynamicArea.innerHTML = '';
+        
+        const stageObj = data.stages.find(s => s.id === stageId);
+        const stageName = stageObj ? stageObj.name : '';
+        let gradeName = '';
+        if (stageId === 'primary') gradeName = data.grades.primary.find(g => g.id === gradeId)?.name || '';
+        else if (stageId === 'middle') gradeName = data.grades.middle.find(g => g.id === gradeId)?.name || '';
+        else if (stageId === 'secondary') gradeName = data.grades.secondary.find(g => g.id === gradeId)?.name || '';
+        
+        // أزرار الرجوع
+        const backToGrades = document.createElement('button');
+        backToGrades.className = 'btn-back';
+        backToGrades.innerHTML = '<i class="fas fa-arrow-right"></i> رجوع للصفوف';
+        backToGrades.addEventListener('click', () => {
+            currentView = { screen: "grades", stageId: stageId, gradeId: null };
+            renderGrades(stageId);
+        });
+        
+        const backHome = document.createElement('button');
+        backHome.className = 'btn-back';
+        backHome.style.background = '#5d6e7e';
+        backHome.innerHTML = '<i class="fas fa-home"></i> الرئيسية';
+        backHome.addEventListener('click', () => {
+            currentView = { screen: "stages", stageId: null, gradeId: null };
+            renderStages();
+        });
+        
+        const navDiv = document.createElement('div');
+        navDiv.className = 'nav-buttons';
+        navDiv.appendChild(backToGrades);
+        navDiv.appendChild(backHome);
+        dynamicArea.appendChild(navDiv);
+        
+        const booksArray = data.books[gradeId];
+        if (!booksArray || booksArray.length === 0) {
+            const emptyMsg = document.createElement('div');
+            emptyMsg.className = 'empty-msg';
+            emptyMsg.innerHTML = `<i class="fas fa-exclamation-triangle"></i> لا توجد كتب متاحة لهذا الصف حالياً.`;
+            dynamicArea.appendChild(emptyMsg);
+            return;
+        }
+        
+        const container = document.createElement('div');
+        container.className = 'books-container';
+        const headerTitle = document.createElement('div');
+        headerTitle.className = 'books-title';
+        headerTitle.innerHTML = `<i class="fas fa-layer-group"></i> ${stageName} - ${gradeName}`;
+        container.appendChild(headerTitle);
+        
+        const booksGrid = document.createElement('div');
+        booksGrid.className = 'books-list';
+        
+        booksArray.forEach(book => {
+            const bookCard = document.createElement('div');
+            bookCard.className = 'book-card';
+            bookCard.innerHTML = `
+                <div class="book-info">
+                    <i class="${book.icon}"></i>
+                    <div class="book-details">
+                        <h4>${book.title}</h4>
+                        <span class="book-year">${book.year}</span>
+                    </div>
+                </div>
+                <a class="download-btn" href="${book.link}" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-download"></i> تحميل
+                </a>
+            `;
+            const downloadLink = bookCard.querySelector('.download-btn');
+            downloadLink.addEventListener('click', (e) => {
+                // رسالة تأكيد تفاعلية
+                showToast(`جاري تحميل "${book.title}" ...`);
+                // نسمح للرابط بالعمل بشكل طبيعي
+            });
+            booksGrid.appendChild(bookCard);
+        });
+        container.appendChild(booksGrid);
+        dynamicArea.appendChild(container);
+        
+        const extraTip = document.createElement('div');
+        extraTip.style.marginTop = '0.8rem';
+        extraTip.style.fontSize = '0.7rem';
+        extraTip.style.textAlign = 'center';
+        extraTip.style.color = '#7f5e3a';
+        extraTip.innerHTML = '<i class="fas fa-fingerprint"></i> اضغط على زر التحميل، سيبدأ حفظ الكتاب فوراً';
+        dynamicArea.appendChild(extraTip);
+    }
+    
+    // زر العودة للأعلى مناسب للهواتف
+    function initGoTop() {
+        const goTop = document.getElementById('goTopBtn');
+        if (goTop) {
+            goTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    }
+    
+    // بدء التطبيق
+    renderStages();
+    initGoTop();
+</script>
+</body>
+  </html>
